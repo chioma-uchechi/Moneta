@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    name: Syntax check and end-to-end smoke test
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: |
+          node --check src/worker.js
+          node --check public/app.js
+          node --check scripts/smoke-test.mjs
+
+      - name: Start the local Worker
+        run: |
+          nohup npx wrangler dev --port 8787 --ip 127.0.0.1 > wrangler.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8787/ > /dev/null; then
+              echo "Local Worker is up"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Local Worker did not start"
+          cat wrangler.log
+          exit 1
+
+      - name: Run the smoke test against the local Worker
+        run: npm run smoke -- http://127.0.0.1:8787
+
+      - name: Show Worker log on failure
+        if: failure()
+        run: cat wrangler.log || true

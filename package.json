@@ -1,0 +1,14 @@
+{
+  "name": "moneta-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple to-do list web app with user accounts, built for the VDH warm-up exercise.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

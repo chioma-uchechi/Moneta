@@ -1,0 +1,14 @@
+name = "moneta-todo"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Local development only. The deployed site gets its own bindings from Sites.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "moneta-todo-local"
+database_id = "00000000-0000-0000-0000-000000000000"
