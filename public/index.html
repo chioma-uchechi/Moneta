@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Moneta To-Do: simple to-do lists with your own account. A Value Digital Hive project." />
+    <meta name="theme-color" content="#1a7f5f" />
+    <title>Moneta To-Do</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a7f5f'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("moneta.theme");
+          if (t === "light" || t === "dark" || t === "custom") document.documentElement.dataset.theme = t;
+        } catch (e) {
+          /* storage may be disabled */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a id="skip-link" class="skip-link" href="#workspace" hidden>Skip to your lists</a>
+
+    <!-- Sign in / sign up / password reset -->
+    <main id="auth-view" class="auth" hidden>
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+          </span>
+          <span class="brand-name">Moneta To-Do</span>
+        </div>
+        <h1 id="auth-title" class="auth-title">Welcome</h1>
+        <p id="auth-subtitle" class="auth-subtitle">Sign in to see your lists and keep your work moving.</p>
+
+        <div class="tabs" role="tablist" aria-label="Account" id="auth-tabs">
+          <button type="button" class="tab" id="tab-login" role="tab" aria-selected="true" aria-controls="auth-form">Sign in</button>
+          <button type="button" class="tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="auth-form">Create account</button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div class="field" id="email-field">
+            <label for="auth-email">Email address</label>
+            <input id="auth-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required />
+          </div>
+          <div class="field" id="password-field">
+            <label for="auth-password" id="auth-password-label">Password</label>
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" maxlength="200" required />
+            <p id="password-hint" class="hint" hidden>Use at least 8 characters.</p>
+            <p class="auth-help" id="forgot-row" hidden>
+              <button type="button" id="forgot-btn" class="link">Forgot password?</button>
+            </p>
+          </div>
+          <div class="field" id="confirm-field" hidden>
+            <label for="auth-confirm">Confirm new password</label>
+            <input id="auth-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Type it again" maxlength="200" />
+          </div>
+          <div id="auth-error" class="alert" role="alert" hidden></div>
+          <div id="auth-notice" class="notice" role="status" tabindex="-1" hidden></div>
+          <button type="submit" id="auth-submit" class="btn primary block">Sign in</button>
+        </form>
+
+        <p class="auth-help auth-back" id="auth-back-row" hidden>
+          <button type="button" id="auth-back" class="link">Back to sign in</button>
+        </p>
+
+        <p class="auth-switch" id="auth-switch-row">
+          <span id="auth-switch-text">New here?</span>
+          <button type="button" id="auth-switch" class="link">Create an account</button>
+        </p>
+      </section>
+
+      <div class="theme-controls auth-theme" role="group" aria-label="Display theme">
+        <label class="theme-label" for="theme-select-auth">Theme</label>
+        <select id="theme-select-auth" class="theme-select">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="custom">Custom</option>
+        </select>
+        <span class="custom-colors" hidden>
+          <label for="theme-accent-auth">Accent colour</label>
+          <input type="color" id="theme-accent-auth" class="theme-accent" value="#1a7f5f" />
+          <label for="theme-bg-auth">Background colour</label>
+          <input type="color" id="theme-bg-auth" class="theme-bg" value="#f1f5f9" />
+        </span>
+      </div>
+
+      <p class="auth-foot">A Value Digital Hive project · Your lists are private to your account.</p>
+    </main>
+
+    <!-- Signed-in app -->
+    <div id="app-view" hidden>
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand small">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+            </span>
+            <span class="brand-name">Moneta To-Do</span>
+          </div>
+          <div class="topbar-right">
+            <div class="theme-controls compact" role="group" aria-label="Display theme">
+              <label class="theme-label" for="theme-select-app">Theme</label>
+              <select id="theme-select-app" class="theme-select">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="custom">Custom</option>
+              </select>
+              <span class="custom-colors" hidden>
+                <label for="theme-accent-app">Accent</label>
+                <input type="color" id="theme-accent-app" class="theme-accent" value="#1a7f5f" />
+                <label for="theme-bg-app">Background</label>
+                <input type="color" id="theme-bg-app" class="theme-bg" value="#f1f5f9" />
+              </span>
+            </div>
+            <div class="user-box">
+              <span id="user-email" class="user-email"></span>
+              <button type="button" id="logout-btn" class="btn ghost small">Log out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace" tabindex="-1">
+        <aside class="sidebar" aria-label="Your lists">
+          <div class="sidebar-head">
+            <h2>Your lists</h2>
+            <button type="button" id="new-list-btn" class="btn primary small">
+              <span aria-hidden="true">+</span> New list
+            </button>
+          </div>
+          <ul id="list-nav" class="list-nav"></ul>
+          <p id="lists-empty" class="empty small" hidden>No lists yet. Create your first one.</p>
+        </aside>
+
+        <section class="content" aria-live="polite">
+          <div id="no-list" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">☑️</div>
+            <h2>Start with a list</h2>
+            <p>Lists keep related tasks together. Create one for a course, a project or your week.</p>
+            <button type="button" id="no-list-btn" class="btn primary">Create your first list</button>
+          </div>
+
+          <div id="active-list" hidden>
+            <div class="list-header">
+              <div class="list-title-wrap">
+                <div class="list-title-row">
+                  <h1 id="list-title" class="list-title"></h1>
+                  <span id="list-shared-badge" class="shared-badge" hidden>Shared with you</span>
+                </div>
+                <p id="list-meta" class="list-meta"></p>
+              </div>
+              <div class="list-actions">
+                <button type="button" id="share-list-btn" class="btn ghost small">Share</button>
+                <button type="button" id="rename-list-btn" class="btn ghost small">Rename</button>
+                <button type="button" id="delete-list-btn" class="btn ghost small danger-text">Delete</button>
+              </div>
+            </div>
+
+            <form id="add-item-form" class="add-form" novalidate>
+              <div class="add-field add-text">
+                <label for="add-item-input" class="sr-only">Add an item</label>
+                <input id="add-item-input" type="text" placeholder="Add a task, then press Enter" maxlength="500" autocomplete="off" />
+              </div>
+              <div class="add-field add-date">
+                <label for="add-item-due" class="add-date-label">Due date <span class="optional">(optional)</span></label>
+                <input id="add-item-due" type="date" />
+              </div>
+              <button type="submit" class="btn primary">Add item</button>
+            </form>
+
+            <div class="toolbar">
+              <div class="filters" role="group" aria-label="Filter items">
+                <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-filter="open" aria-pressed="false">Open</button>
+                <button type="button" class="chip" data-filter="done" aria-pressed="false">Done</button>
+              </div>
+              <p id="reorder-hint" class="reorder-hint" hidden>Switch to All to reorder items.</p>
+              <button type="button" id="clear-done-btn" class="btn ghost small" hidden>Clear completed</button>
+            </div>
+
+            <ul id="item-list" class="item-list" aria-label="Items"></ul>
+            <p id="items-empty" class="empty" hidden></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal for new list, rename and delete confirmation -->
+    <div id="modal" class="modal" hidden>
+      <div class="modal-backdrop" data-modal-cancel></div>
+      <form id="modal-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" novalidate>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <p id="modal-message" class="modal-message" hidden></p>
+        <div id="modal-field" class="field" hidden>
+          <label for="modal-input" id="modal-input-label">Name</label>
+          <input id="modal-input" type="text" maxlength="100" autocomplete="off" />
+        </div>
+        <div id="modal-error" class="alert" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn ghost" data-modal-cancel>Cancel</button>
+          <button type="submit" id="modal-confirm" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal for sharing a list -->
+    <div id="share-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-share-cancel></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-describedby="share-desc">
+        <h2 id="share-title" class="modal-title">Share this list</h2>
+        <p id="share-desc" class="modal-message">People with an account can see and edit the items in this list. Only you can rename or delete it.</p>
+        <form id="share-form" class="share-form" novalidate>
+          <div class="field">
+            <label for="share-email">Email address of the person</label>
+            <input id="share-email" type="email" inputmode="email" placeholder="person@example.com" autocomplete="off" maxlength="254" />
+          </div>
+          <div id="share-error" class="alert" role="alert" hidden></div>
+          <button type="submit" id="share-submit" class="btn primary small">Share list</button>
+        </form>
+        <h3 class="share-subtitle" id="share-list-title">People with access</h3>
+        <ul id="share-list" class="share-list" aria-labelledby="share-list-title"></ul>
+        <p id="share-empty" class="empty small" hidden>Only you can see this list.</p>
+        <div class="modal-actions">
+          <button type="button" id="share-close" class="btn ghost">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
